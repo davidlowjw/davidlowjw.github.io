@@ -3,27 +3,16 @@
 # https://jekyllrb.com/docs/pagination/
 layout: page
 title: Blog
+description: Notes by David Low on AI agents, running local AI infrastructure and building AI that gets used.
 ---
-<section class="list">
-	{% if site.posts.size == 0 %}
-		<p class="text-center">Nothing published yet!</p>
-	{% elsif site.paginate %}
-		{% for post in paginator.posts %}
-			{% if post.category == 'blog' %}
-				{% if post.hidden != true %}
-					{% include blog-post.html %}
-				{% endif %}
-			{% endif %}
-		{% endfor %}
-
-		{% include pagination.html%}
-	{% else %}
-		{% for post in site.posts %}
-			{% if post.category == 'blog' %}
-				{% if post.hidden != true %}
-					{% include blog-post.html %}
-				{% endif %}
-			{% endif %}
-		{% endfor %}
-	{% endif %}
+<section class="section section--first">
+  <div class="wrap">
+    <p class="eyebrow">Writing</p>
+    <h1 class="page-title">Notes from building</h1>
+    {% if site.paginate %}{% assign entries = paginator.posts %}{% else %}{% assign entries = site.posts %}{% endif %}
+    <div class="posts">
+      {% for post in entries %}{% if post.category == 'blog' and post.hidden != true %}{% include blog-post.html %}{% endif %}{% endfor %}
+    </div>
+    {% if site.paginate %}{% include pagination.html %}{% endif %}
+  </div>
 </section>

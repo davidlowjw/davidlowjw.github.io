@@ -21,8 +21,8 @@
 
 ## Pages
 - [Home](https://davidlow.ai/): profile, roles, awards, speaking, media and writing
-- [About](https://davidlow.ai/about/): longer bio
-- [Speaking](https://davidlow.ai/speaking/): talks and panels
+- [Profile](https://davidlow.ai/#profile): longer bio
+- [Speaking](https://davidlow.ai/#speaking): talks and panels
 - [Blog](https://davidlow.ai/blog/): notes from building
 
 ## Links

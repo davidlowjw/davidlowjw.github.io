@@ -73,12 +73,12 @@ width: normal
 # paginate_path: "blog/:num/"
 
 # if you don't need projects, comment the *projects* configs below
-projects: true
+projects: false
 
 # if you don't need "about" or "blog", comment them out below
-about: true
+about: false
 blog: true
-speaking: true
+speaking: false
 
 # do you want to show the "read time" of the posts?
 read-time: true
@@ -103,6 +103,11 @@ defaults:
       path: ""
     values:
       image: /assets/img/v2/og.jpg
+  - scope:
+      path: ""
+      type: posts
+    values:
+      author: davidlow
 logo: /assets/images/favicon/favicon-196x196.png
 social:
   name: David Low
@@ -111,6 +116,7 @@ social:
     - https://github.com/davidlowjw
 plugins:
   - jekyll-sitemap
+  - jekyll-redirect-from
   - jekyll-seo-tag
   - jekyll-gist
   - jekyll-feed

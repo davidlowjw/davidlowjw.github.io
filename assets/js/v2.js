@@ -1,6 +1,23 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Small-screen menu */
+  var menuBtn = document.querySelector('.bar__menu'), menu = document.getElementById('menu');
+  if (menuBtn && menu) {
+    var setMenu = function (open) {
+      menu.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? 'Close' : 'Menu';
+    };
+    menuBtn.hidden = false;
+    menuBtn.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.bar')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+    });
+  }
+
   if (!('IntersectionObserver' in window)) return;
 
   /* Count up key figures */

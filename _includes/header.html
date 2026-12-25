@@ -1,26 +1,17 @@
-{% if page.title == "Home"
-   or page.title == "Blog"
-   or page.title == "Projects"
-   or page.title == "Tags"
-%}{% assign showHeader = true %}{% endif %}
-
-{% if showHeader == true %}
-    <header class="header-home {% if site.animation %}animated{% endif %}">
-        {% if site.about %}
-            <a class="link" href="{{ site.url }}/about">
-                <img class="selfie" alt="{{ site.name }}" src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.url }}/{{ site.picture }}{% endif %}" />
-            </a>
-        {% else %}
-            <span class="link">
-                <img class="selfie" alt="{{ site.name }}" src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.url }}/{{ site.picture }}{% endif %}" />
-            </span>
-        {% endif %}
-
-        <h1 class="title">{{ site.name }}</h1>
-        <h2 class="description">{{ site.bio }}</h2>
-
-        {% include social-links.html %}
-    </header>
-{% endif %}
-
-{% include nav.html %}
+<header class="bar" id="top">
+  <div class="wrap bar__in">
+    <a class="brand" href="/">David Low</a>
+    <nav class="bar__nav" id="menu" aria-label="Main">
+      <a href="/#figures">Key figures</a>
+      <a href="/#roles">Roles</a>
+      <a href="/#profile">Profile</a>
+      <a href="/#recognition">Recognition</a>
+      <a href="/#speaking">Speaking</a>
+      <a href="/#media">Media</a>
+      <a href="/blog/"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.category == 'blog' %} aria-current="true"{% endif %}>Writing</a>
+      <a class="bar__extra" href="/#contact">Contact</a>
+    </nav>
+    <a class="btn btn--sm" href="https://www.linkedin.com/in/davidlowjw/" rel="noopener">Connect on LinkedIn</a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+  </div>
+</header>

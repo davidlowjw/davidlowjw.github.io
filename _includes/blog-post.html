@@ -1,6 +1,6 @@
-<div class="item {% if post.star %}star{% endif %}">
-    <a class="url" href="{{ site.url }}{{ post.url }}">
-        <aside class="date"><time datetime="{{ post.date | date:"%d-%m-%Y" }}">{{ post.date | date: "%b %d %Y" }}</time></aside>
-        <h3 class="title">{{ post.title }}</h3>
-    </a>
-</div>
+<a class="post" href="{{ post.url }}">
+  <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time>
+  <h2 class="post__title">{{ post.title | smartify }}</h2>
+  {% if post.description %}<p>{{ post.description | smartify }}</p>{% endif %}
+  <span class="arrow">Read</span>
+</a>

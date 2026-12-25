@@ -2,6 +2,10 @@
 layout: page
 title: Projects
 permalink: /projects/
+# No projects published yet: send visitors home and keep this out of the sitemap.
+# To bring the page back, delete the next two lines and set "projects: true" in _config.yml.
+redirect_to: /
+sitemap: false
 ---
 <section class="list">
     {% for post in site.posts %}
